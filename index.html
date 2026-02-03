@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visual Sorting for Beginners</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h2> SortLearn</h2>
+            </div>
+            <div class="nav-links">
+                <a href="#about">About Us</a>
+                <div class="theme-toggle">
+                    <input type="checkbox" id="theme-switch" class="theme-switch">
+                    <label for="theme-switch" class="theme-label">
+                        <span class="sun"></span>
+                        <span class="moon"></span>
+                        <div class="toggle-ball"></div>
+                    </label>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Header Section -->
+            <header class="header-section">
+                <h1 class="main-title">Learn Sorting Visually</h1>
+                <p class="subtitle">Master sorting algorithms through interactive visualizations and step-by-step
+                    explanations</p>
+            </header>
+
+            <!-- Control Panel -->
+            <section class="control-panel">
+                <div class="controls-row">
+                    <div class="control-group">
+                        <label for="algorithm-select">Algorithm:</label>
+                        <select id="algorithm-select" class="dropdown">
+                            <option value="bubble">Bubble Sort</option>
+                            <option value="insertion">Insertion Sort</option>
+                            <option value="selection">Selection Sort</option>
+                            <option value="merge">Merge Sort</option>
+                            <option value="quick">Quick Sort</option>
+                            <option value="heap">Heap Sort</option>
+                            <option value="counting">Counting Sort</option>
+                            <option value="shell">Shell Sort</option>
+                        </select>
+                    </div>
+
+                    <div class="control-group">
+                        <label for="language-select">Language:</label>
+                        <select id="language-select" class="dropdown">
+                            <option value="python">Python</option>
+                            <option value="java">Java</option>
+                            <option value="c">C</option>
+                        </select>
+                    </div>
+
+                    <div class="control-group">
+                        <label for="array-size">Array Size:</label>
+                        <input type="range" id="array-size" min="5" max="50" value="20" class="slider">
+                        <span id="size-display">20</span>
+                    </div>
+
+                    <div class="control-group">
+                        <label for="speed-select">Speed:</label>
+                        <select id="speed-select" class="dropdown">
+                            <option value="500">Slow</option>
+                            <option value="300" selected>Normal</option>
+                            <option value="100">Fast</option>
+                            <option value="30">Ultra Fast</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Complexity Display -->
+                <div class="complexity-info" id="complexity-info">
+                    <span class="complexity-item" title="Best Case: If lucky (e.g., already sorted), how fast is it?">
+                        <strong>Best:</strong> <span id="best-complexity">O(n)</span>
+                        <small class="complexity-hint">Already sorted</small>
+                    </span>
+                    <span class="complexity-item" title="Average Case: On typical random data, how fast is it?">
+                        <strong>Average:</strong> <span id="avg-complexity">O(n²)</span>
+                        <small class="complexity-hint">Random data</small>
+                    </span>
+                    <span class="complexity-item"
+                        title="Worst Case: If unlucky (e.g., reverse sorted), how slow can it get?">
+                        <strong>Worst:</strong> <span id="worst-complexity">O(n²)</span>
+                        <small class="complexity-hint">Reverse sorted</small>
+                    </span>
+                    <span class="complexity-item" title="Space: How much extra memory does it need?">
+                        <strong>Space:</strong> <span id="space-complexity">O(1)</span>
+                        <small class="complexity-hint">Extra memory</small>
+                    </span>
+                </div>
+
+                <!-- Complexity Legend -->
+                <div class="complexity-legend">
+                    <span class="legend-item good">O(1), O(n) = Fast ⚡</span>
+                    <span class="legend-item medium">O(n log n) = Good 👍</span>
+                    <span class="legend-item slow">O(n²) = Slow for big data 🐢</span>
+                </div>
+
+                <div class="button-group">
+                    <button id="visualize-btn" class="btn btn-primary"> Visualize</button>
+                    <button id="reset-btn" class="btn btn-secondary"> Reset</button>
+                    <button id="randomize-btn" class="btn btn-secondary"> Randomize</button>
+                </div>
+            </section>
+
+            <!-- Visualization Area -->
+            <section class="visualization-section">
+                <div class="array-container" id="array-container">
+                    <!-- Sorting bars will be generated here -->
+                </div>
+                <div class="status-bar">
+                    <span id="status-text">Ready to sort</span>
+                    <span id="comparison-count">Comparisons: 0</span>
+                </div>
+            </section>
+
+            <!-- Code and Explanation Section -->
+            <section class="code-explanation-section">
+                <div class="explanation-grid">
+                    <!-- Algorithm Theory -->
+                    <div class="theory-panel">
+                        <h3>How It Works</h3>
+                        <div id="algorithm-explanation" class="explanation-text">
+                            Select an algorithm to see its explanation.
+                        </div>
+                    </div>
+
+                    <!-- Code Display -->
+                    <div class="code-panel">
+                        <h3>Code Implementation</h3>
+                        <div class="code-container">
+                            <pre><code id="code-display" class="code-block">
+# Select an algorithm and language to view code
+def example():
+    print("Choose an algorithm to get started!")
+                            </code></pre>
+                        </div>
+                    </div>
+
+                    <!-- Step-by-Step Breakdown -->
+                    <div class="steps-panel">
+                        <h3>Step-by-Step Breakdown</h3>
+                        <div id="steps-explanation" class="steps-list">
+                            <p>Select an algorithm to see detailed steps.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- About Section -->
+    <section id="about" class="about-section">
+        <div class="container">
+            <h2>About Visual Sorting</h2>
+            <p>This educational tool helps beginners understand fundamental sorting algorithms through interactive
+                visualizations. Each algorithm is demonstrated with real-time animations, clean code examples, and
+                detailed explanations.</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>📚 Credits</h4>
+                    <p>Created for educational purposes</p>
+                    <p>Making algorithms accessible to everyone</p>
+                </div>
+                <div class="footer-section">
+                    <h4>🔗 Connect</h4>
+                    <p>📧 rajesh752791@gmail.com</p>
+                    <p>💻 <a href="https://github.com/Rajeshkumar80">GitHub</a></p>
+                    <p>💼 <a href="https://www.linkedin.com/in/rajesh-g-004972327/">LinkedIn</a></p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 SortLearn. Educational use only.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+</body>
+
+</html>
